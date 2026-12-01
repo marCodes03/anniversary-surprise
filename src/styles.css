@@ -216,6 +216,31 @@ button:disabled { cursor: default; }
 .box-lid::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 30px; transform: translateX(-50%); background: var(--gold); }
 .box-bow { position: absolute; left: 50%; top: -34px; width: 70px; height: 40px; transform: translateX(-50%); z-index: 3; }
 .box-bow::before, .box-bow::after { content: ""; position: absolute; top: 4px; width: 34px; height: 30px; border: 8px solid var(--gold); border-radius: 50% 50% 0 50%; }
+/* 3, 2, 1 finale over the box */
+.finale-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; background: radial-gradient(circle, rgba(255,246,214,0.75), rgba(255,246,214,0.2) 60%, transparent 75%); }
+.finale-num { position: relative; display: grid; place-items: center; width: 1em; height: 1em; font-family: var(--script); font-weight: 700; font-size: clamp(8rem, 38vw, 14rem); line-height: 1; color: var(--rose); text-shadow: 0 0 24px rgba(255,200,40,0.85), 0 0 60px rgba(255,170,0,0.5), 0 6px 0 var(--rose-dark); animation: finale-pop 0.9s cubic-bezier(.2,1.2,.4,1) both; }
+.finale-ring { position: absolute; left: 50%; top: 50%; width: 0.9em; height: 0.9em; margin: -0.45em 0 0 -0.45em; border-radius: 50%; border: 6px solid rgba(245,183,0,0.55); animation: finale-ring 0.9s ease-out both; z-index: -1; }
+.finale-flash { padding: 0 16px; text-align: center; font-family: var(--script); font-weight: 700; font-size: clamp(2.6rem, 11vw, 4.6rem); color: var(--rose-dark); text-shadow: 0 0 20px rgba(255,210,60,0.9), 0 0 50px rgba(255,170,0,0.45); animation: finale-flash 1.3s ease both; }
+@keyframes finale-pop { 0% { opacity: 0; transform: scale(2.1); } 35% { opacity: 1; transform: scale(0.95); } 55% { transform: scale(1.03); } 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0.15; transform: scale(0.9); } }
+@keyframes finale-ring { from { opacity: 0.9; transform: scale(0.5); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes finale-flash { 0% { opacity: 0; transform: scale(0.7); } 25% { opacity: 1; transform: scale(1.08); } 40% { transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .finale-num, .finale-flash { animation: finale-fade 1s ease both !important; } .finale-ring { display: none; } }
+@keyframes finale-fade { 0% { opacity: 0; } 20%, 80% { opacity: 1; } 100% { opacity: 0; } }
+/* Countdown gate on the box (MemoryBox.jsx) */
+.countdown { display: flex; gap: 10px; justify-content: center; margin: 4px 0 2px; }
+.cd-tile { min-width: 64px; padding: 10px 8px 8px; border-radius: 16px; background: linear-gradient(160deg, #ffe58a, var(--rose)); box-shadow: 0 6px 16px rgba(245,183,0,0.35), inset 0 -3px 0 rgba(168,100,0,0.18); display: grid; gap: 2px; }
+.cd-num { font-weight: 800; font-size: 1.7rem; line-height: 1; color: #3d2a00; font-variant-numeric: tabular-nums; }
+.cd-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose-dark); }
+.gift-box.locked { cursor: not-allowed; }
+.gift-box.locked:hover { animation: float 3s ease-in-out infinite; }
+.gift-box.locked.shake { animation: shake 0.4s ease 2; }
+.gift-box.locked .box-body, .gift-box.locked .box-lid { filter: saturate(0.75); }
+.box-padlock { position: absolute; left: 50%; top: 118px; z-index: 4; transform: translateX(-50%); font-size: 2rem; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25)); }
+.gate-form { display: flex; gap: 8px; align-items: center; justify-content: center; }
+.gate-form input { width: 160px; padding: 9px 14px; border-radius: 999px; border: 2px solid var(--blush); background: rgba(255,255,255,0.8); font: inherit; font-size: 0.9rem; color: var(--ink); outline: none; }
+.gate-form input:focus { border-color: var(--rose); }
+.gate-go { padding: 8px 14px; }
+@media (max-width: 420px) { .countdown { gap: 7px; } .cd-tile { min-width: 58px; padding: 9px 6px 7px; } .cd-num { font-size: 1.45rem; } }
 .box-bow::before { left: 0; transform: rotate(-20deg); }
 .box-bow::after { right: 0; transform: rotate(20deg) scaleX(-1); }
 .gift-box.opening { animation: none; }

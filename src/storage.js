@@ -26,3 +26,28 @@ export function clearProgress() {
     /* ignore */
   }
 }
+
+// Testing bypass for the box countdown (see MemoryBox). Cleared with the rest
+// when she goes back to the PIN.
+const GATE_KEY = "anniversary-gate-open-v1";
+export function gateBypassed() {
+  try {
+    return localStorage.getItem(GATE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+export function setGateBypassed() {
+  try {
+    localStorage.setItem(GATE_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}
+export function clearGateBypass() {
+  try {
+    localStorage.removeItem(GATE_KEY);
+  } catch {
+    /* ignore */
+  }
+}

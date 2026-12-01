@@ -38,6 +38,11 @@ export const content = {
     title: "A box of our memories",
     hint: "Tap the box to open it",
     opened: "Open each one in order. The last one is a letter.",
+    // The box stays locked until this moment: midnight at the start of Dec 6 (our first anniversary).
+    // Written with the +08:00 Philippine offset so it's the same instant in any time zone.
+    opensAt: "2026-12-06T00:00:00+08:00",
+    countdownNote: "Our box opens on our anniversary, Dec 6 at 12:00 AM (midnight)",
+    notYet: "Not yet, love. Wait for it 💛",
   },
 
   // ---- 4. Poems (text lives in poems.js) -------------------------------

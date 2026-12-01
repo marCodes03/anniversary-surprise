@@ -6,7 +6,7 @@
 // Only the encrypted files in public/vault/ are published. private/ stays on
 // your computer (it's in .gitignore). Without the PIN the vault is unreadable.
 import { readFile, writeFile, mkdir, rm, access } from "node:fs/promises";
-import { webcrypto as crypto } from "node:crypto";
+import { webcrypto as crypto, createHash, randomBytes } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -93,4 +93,14 @@ await writeFile(
   path.join(out, "meta.json"),
   JSON.stringify({ v: 1, iterations: ITERATIONS, salt: Buffer.from(salt).toString("base64") }) + "\n"
 );
+// Countdown bypass for testing: only a salted SHA-256 of private/gate.txt is
+// published, never the password itself. No gate.txt = the bypass can't unlock.
+let gate = {};
+if (await exists(path.join(priv, "gate.txt"))) {
+  const secret = (await readFile(path.join(priv, "gate.txt"), "utf8")).trim();
+  const gateSalt = randomBytes(16).toString("hex");
+  gate = { salt: gateSalt, hash: createHash("sha256").update(gateSalt + secret).digest("hex") };
+}
+await writeFile(path.join(out, "gate.json"), JSON.stringify(gate) + "\n");
+
 console.log(`encrypt: sealed ${poems.length} poems, ${songs.length} songs, the letter and ${n} photos${ring ? " + the ring photo" : ""} into public/vault/`);

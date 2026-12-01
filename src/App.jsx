@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { content } from "./content.js";
-import { loadProgress, saveProgress, clearProgress } from "./storage.js";
+import { loadProgress, saveProgress, clearProgress, clearGateBypass } from "./storage.js";
 import { VaultContext } from "./VaultContext.jsx";
 import { restore, forget } from "./vault.js";
 import { ToastProvider } from "./components/Toast.jsx";
@@ -30,6 +30,7 @@ function screenFromHash() {
 function resetSaved() {
   forget();
   clearProgress();
+  clearGateBypass();
 }
 
 // After a refresh, the PIN entry in the history belongs to the old page, so
@@ -59,6 +60,7 @@ export default function App() {
         }
       } else {
         clearProgress();
+        clearGateBypass();
         setProgress({});
       }
       setRestoring(false);
@@ -158,8 +160,12 @@ export default function App() {
       view = (
         <PinLock
           onUnlock={(v) => {
+            // Every PIN entry starts a completely fresh run: no old progress,
+            // no countdown bypass (unlock() has just saved the new vault key).
+            clearProgress();
+            clearGateBypass();
+            setProgress({ unlocked: true });
             setVault(v);
-            complete("unlocked");
             go("love");
           }}
         />
