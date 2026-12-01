@@ -1,0 +1,144 @@
+/*
+  From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/young-horse-7
+  MIT License, Copyright (c) elijahgummer (Elijah W Gummer)
+
+  Scoped under .star-radio. One addition: in the original, the selected star
+  lights up but the stars before it stay grey (the ~ selector only reaches
+  stars after it). The .lit class fills every star up to the chosen one, which
+  is what a rating needs. Everything else is as published.
+*/
+.star-radio {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.star-radio > input {
+  position: absolute;
+  appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.star-radio > label {
+  cursor: pointer;
+  font-size: 30px;
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.star-radio > label > svg {
+  fill: #666;
+  transition: fill 0.3s ease;
+}
+
+.star-radio > label::before,
+.star-radio > label::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #ff9e0b;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+  animation: star-radio-particle-explosion 1s ease-out;
+}
+
+.star-radio > label::before {
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+}
+
+.star-radio > label::after {
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+}
+
+.star-radio > label:hover::before,
+.star-radio > label:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.5);
+}
+
+.star-radio > label:hover {
+  transform: scale(1.2);
+  animation: star-radio-pulse 0.6s infinite alternate;
+}
+
+.star-radio > label:hover > svg {
+  fill: #ff9e0b;
+  filter: drop-shadow(0 0 15px rgba(255, 158, 11, 0.9));
+  animation: star-radio-shimmer 1s ease infinite alternate;
+}
+
+.star-radio > input:checked + label > svg {
+  fill: #ff9e0b;
+  filter: drop-shadow(0 0 15px rgba(255, 158, 11, 0.9));
+  animation: star-radio-pulse 0.8s infinite alternate;
+}
+
+.star-radio > input:checked + label ~ label > svg,
+.star-radio > input:checked + label > svg {
+  fill: #ff9e0b;
+}
+
+@keyframes star-radio-pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes star-radio-particle-explosion {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes star-radio-shimmer {
+  0% {
+    filter: drop-shadow(0 0 10px rgba(255, 158, 11, 0.5));
+  }
+  100% {
+    filter: drop-shadow(0 0 20px rgba(255, 158, 11, 1));
+  }
+}
+
+.star-radio > input:checked + label:hover,
+.star-radio > input:checked + label:hover ~ label {
+  fill: #e58e09;
+}
+
+.star-radio > label:hover,
+.star-radio > label:hover ~ label {
+  fill: #ff9e0b;
+}
+
+.star-radio input:checked ~ label svg {
+  fill: #ffa723;
+}
+
+/* site addition: fill every star up to the chosen rating, and no further */
+.star-radio > label > svg { fill: #666; }
+.star-radio > label.lit > svg { fill: #ff9e0b; }
+.star-radio > label:not(.lit):not(:hover) > svg { fill: #666; }
+.star-radio:focus-within > input:focus-visible + label { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+
+# Original photos (full size, with location data). The site uses the cleaned copies in public/media.
+photos/
+
+# PRIVATE: poems, letter, photos and the PIN. Only the encrypted public/vault/ is published.
+private/
+
+# PRIVATE: plain-text copy of all the poems (some explicit). Never publish.
+tula-poems.md

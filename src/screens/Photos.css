@@ -1,0 +1,152 @@
+/*
+  From Uiverse.io by janisar-hyder - https://uiverse.io/janisar-hyder/dull-lionfish-98
+  MIT License, Copyright (c) janisar-hyder (Muhammad Janisar)
+
+  Adapted: class names prefixed with "ppc-" so they can't collide with the rest
+  of the site, nesting flattened to plain CSS, the global `img` rule dropped,
+  and the browser-warning paragraph left out (every current browser supports
+  aspect-ratio). Look, hover animation and stacked-card effect are unchanged.
+*/
+.ppc-stack {
+  width: 55%;
+  max-width: 400px;
+  transition: 0.25s ease;
+  /* button reset so the stack can be tapped */
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+}
+.ppc-stack:hover,
+.ppc-stack:focus-visible {
+  transform: rotate(5deg);
+}
+.ppc-stack:hover .ppc-card::before,
+.ppc-stack:focus-visible .ppc-card::before {
+  transform: translatey(-2%) rotate(-4deg);
+}
+.ppc-stack:hover .ppc-card::after,
+.ppc-stack:focus-visible .ppc-card::after {
+  transform: translatey(2%) rotate(4deg);
+}
+
+.ppc-card {
+  aspect-ratio: 3 / 2;
+  border: 4px solid;
+  background-color: #fff;
+  position: relative;
+  transition: 0.15s ease;
+  cursor: pointer;
+  padding: 5% 5% 15% 5%;
+  color: var(--ink);
+}
+.ppc-stack .ppc-card::before,
+.ppc-stack .ppc-card::after {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  border: 4px solid;
+  background-color: #fff;
+  transform-origin: center center;
+  z-index: -1;
+  transition: 0.15s ease;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+}
+.ppc-stack .ppc-card::before {
+  transform: translatey(-2%) rotate(-6deg);
+}
+.ppc-stack .ppc-card::after {
+  transform: translatey(2%) rotate(6deg);
+}
+
+.ppc-image {
+  width: 100%;
+  border: 4px solid;
+  background-color: #eee;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+}
+.ppc-image .media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+/* ---- site additions around the element ---- */
+.ppc-months {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 40px 24px;
+  margin: 12px 0;
+}
+.ppc-month {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.ppc-month.open {
+  grid-column: 1 / -1;
+}
+.ppc-month-title {
+  margin: 0;
+  font-family: var(--script);
+  font-size: 1.7rem;
+  color: var(--rose-dark);
+}
+.ppc-stack {
+  width: 70%;
+}
+.ppc-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3%;
+  font-family: var(--script);
+  font-size: 1.25rem;
+  text-align: center;
+}
+.ppc-count {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.ppc-spread {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 22px;
+}
+.ppc-single {
+  margin: 0;
+  animation: ppc-deal 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  animation-delay: calc(var(--k) * 70ms);
+  transform: rotate(var(--tilt));
+}
+.ppc-single:hover {
+  transform: rotate(0) scale(1.03);
+}
+@keyframes ppc-deal {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(-10deg) scale(0.7);
+  }
+}
+@media (max-width: 640px) {
+  .ppc-months { grid-template-columns: minmax(0, 1fr); }
+  .ppc-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ppc-caption { font-size: 1rem; }
+}
+.ppc-single { min-width: 0; }
+.ppc-single .media.placeholder small { display: none; }
